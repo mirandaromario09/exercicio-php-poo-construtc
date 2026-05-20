@@ -1,48 +1,76 @@
-<?php
+<?php 
 
 class Player
 {
-    public $nome;
-    public $vida;
-    public $cura;
+    private $nome;
+    private $vida;
+    private $cura;
+
+    public function setNome($nome)
+    {
+        $this->nome = $nome;
+    }
+    
+    public function getNome()
+    {
+        return $this->nome;
+    }
+
+    public function setVida($vida)
+    {
+        $this->vida = $vida;
+    }
+
+    public function getVida()
+    {
+        return $this->vida;
+    }
+
+    public function setCura($cura)
+    {
+        $this->cura = $cura;
+    }
+
+    public function getCura()
+    {
+        return $this->cura;
+    }
 
     public function curar($alvo)
     {
-        echo "O " . $this->nome . " Curou o " . $alvo->nome . " em " . $this->cura . " de vida" . "<br>";
-        $alvo->receberCura($this->cura);
+        if ($alvo->getVida() > 0) {
+            echo $this->getNome() . " curou o " . $alvo->getNome() . " em " . $this->getCura() . " de vida!" . "<br>";
+            $alvo->receberCura($this->getCura());
+        } else {
+            echo $alvo->getNome() . " morreu!";
+        }
     }
     public function receberCura($valor)
     {
-        $this->vida = $this->vida + $valor;
+        $this->vida += $valor;
     }
     public function mostrarVida()
     {
-        echo "Vida atual: " . $this->vida . "<br>";
-    }
-    public function estaVivo()
-    {
-        if ($this->vida > 0) {
-            echo "Esta vivo!";
-        } else {
-            echo "Morreu!";
+        if ($this->getVida() > 0) {
+            echo "A vida atual de " . $this->getNome() . " é: " . $this->getVida();
         }
     }
+    
 }
 
 $player1 = new Player();
 
-$player1->nome = "Templar";
-$player1->vida = 100;
-$player1->cura = 25;
+$player1->setNome("Romário");
+$player1->setVida(100);
+$player1->setCura(40);
 
 $player2 = new Player();
 
-$player2->nome = "Marauder";
-$player2->vida = 40;
-$player2->cura = 0;
+$player2->setNome("Luciano");
+$player2->setVida(10);
+$player2->setCura(40);
 
 $player1->curar($player2);
 
 $player2->mostrarVida();
 
-$player2->estaVivo();

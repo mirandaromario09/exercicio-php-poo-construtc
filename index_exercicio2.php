@@ -2,9 +2,39 @@
 
 class Player
 {
-    public $nome;
-    public $vida;
-    public $dano;
+    private $nome;
+    private $vida;
+    private $dano;
+
+    public function setNome($nome)      
+    {
+        $this->nome = $nome;
+    }
+
+    public function getNome()       
+    {
+        return $this->nome;
+    }
+
+    public function setVida($vida)
+    {
+        $this->vida = $vida;
+    }
+
+    public function getVida()
+    {
+        return $this->vida;
+    }
+
+    public function setDano($dano)
+    {
+        $this->dano = $dano;
+    }
+
+    public function getDano()
+    {
+        return $this->dano;
+    }
 
     public function atacar()
     {
@@ -30,9 +60,9 @@ class Player
 
 $player = new Player();
 
-$player->nome = "Romario";
-$player->vida = 100;
-$player->dano = 20;
+$player->setNome("Romário");
+$player->setVida(100);
+$player->setDano(20);
 
 $player->atacar();
 

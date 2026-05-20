@@ -1,274 +1,211 @@
-# Exercícios de POO em PHP — Introdução à Orientação a Objetos
+# Introdução à POO em PHP
 
-Cinco exercícios práticos para consolidar os fundamentos de Programação Orientada a Objetos em PHP: classes, objetos, atributos, métodos e interação entre objetos.
+Este repositório contém 5 exercícios práticos de **Programação Orientada a Objetos (POO)** em PHP, com foco no treinamento de **encapsulamento com getters e setters**. Os exercícios evoluem progressivamente em complexidade, partindo de uma classe simples até a interação entre múltiplos objetos com gerenciamento de recursos.
 
----
+> **Nota:** Este estudo dá continuidade ao exercício introdutório de POO feito anteriormente, aprofundando o uso de atributos privados e métodos de acesso.
 
-## Estrutura
+## Imagens de Fluxo
 
-```
-├── index_exercicio1.php   # Classe Bow — atributos e métodos simples
-├── index_exercicio2.php   # Classe Player — métodos com parâmetros
-├── index_exercicio3.php   # Classe Player — interação entre objetos
-├── index_exercicio4.php    # Classe Player — sistema de cura entre objetos
-├── index_exercicio5.php   # Classe Player — skill com custo de mana
-└── README.md
-```
+Cada imagem mostra o fluxo de execução dos exercícios, ajudando a visualizar a lógica por trás do código antes mesmo de lê-lo.
+
+- **fluxo-exercicio-1.png** — Fluxo do Exercício 1 (classe Bow)
+- **fluxo-exercicio-2-e-3.png** — Fluxo dos Exercícios 2 e 3 (sistema de ataque entre Players)
+- **fluxo-exercicio-4-e-5.png** — Fluxo dos Exercícios 4 e 5 (sistema de cura e habilidade com mana)
 
 ---
 
-## Exercício 1 — Classe Bow
+## Exercício 1 — Classe Bow (Arco)
 
-**Arquivo:** `index_exercicio1.php`
+### Enunciado
 
-Criação de uma classe com atributos e métodos básicos, sem interação com outros objetos.
+Crie uma classe chamada `Bow` que represente um arco em um jogo.
 
-### Classe `Bow`
+A classe deve conter os seguintes atributos:
 
-| Atributo | Descrição |
-|---|---|
-| `$nomeBase` | Nome do arco |
-| `$physicalDamage` | Dano físico |
-| `$criticalChance` | Chance de crítico (0-100) |
-| `$attackSpeed` | Velocidade de ataque |
+- `$nomeBase` — nome do arco
+- `$physicalDamage` — dano físico
+- `$criticalChance` — chance de crítico
+- `$attackSpeed` — velocidade de ataque
 
-| Método | Descrição |
-|---|---|
-| `atacar()` | Exibe o nome do arco seguido de "atacou" |
-| `mostrarDPS()` | Calcula e retorna `physicalDamage * attackSpeed` |
-| `ehCritco()` | Verifica se `criticalChance >= 5` e exibe "Alta chance de crítico!" ou "Baixa chance de crítico!" |
+E os seguintes métodos:
 
-### Exemplo de saída
+1. **`atacar()`** — exibe uma mensagem informando que o arco atacou.
+2. **`mostrarDPS()`** — calcula e retorna o DPS (dano físico x velocidade de ataque).
+3. **`ehCritico()`** — verifica se a chance de crítico é maior ou igual a 5. Se sim, exibe `"Alta chance de crítico!"`, caso contrário exibe `"Baixa chance de crítico!"`.
 
+No programa principal:
+
+- Crie um objeto `Bow`, defina seus atributos, chame `atacar()`, exiba o DPS e verifique se o ataque é crítico.
+
+### Resolução
+
+Foi criada a classe `Bow` com todos os atributos como `private` e seus respectivos getters e setters. O método `mostrarDPS()` retorna um valor numérico (não exibe diretamente), permitindo que o resultado seja usado onde for conveniente. O método `ehCritico()` usa uma estrutura `if/else` para classificar a chance de crítico.
+
+```php
+$bow = new Bow();
+$bow->setNomeBase("Short Bow");
+$bow->setPhysicalDamage(10);
+$bow->setCriticalChance(5);
+$bow->setAttackSpeed(5);
 ```
-Short Bow atacou
-DPS: 15
-Alta chance de crítico!
-```
-
-### O que ensina
-
-- Declaração de classe e atributos
-- Diferença entre métodos que **exibem** (`echo`) e métodos que **retornam** (`return`)
-- Uso do `$this` para acessar atributos dentro da classe
 
 ---
 
-## Exercício 2 — Classe Player (versão simples)
+## Exercício 2 — Classe Player (Ataque)
 
-**Arquivo:** `index_exercicio2.php`
+### Enunciado
 
-Classe com métodos que recebem parâmetros e modificam os atributos do próprio objeto.
+Crie uma classe `Player` que represente um personagem em um jogo.
 
-### Classe `Player`
+A classe deve conter os seguintes atributos:
 
-| Atributo | Descrição |
-|---|---|
-| `$nome` | Nome do jogador |
-| `$vida` | Pontos de vida |
-| `$dano` | Dano causado |
+- `$nome` — nome do jogador
+- `$vida` — pontos de vida
+- `$dano` — quantidade de dano que o jogador causa
 
-| Método | Descrição |
-|---|---|
-| `atacar()` | Exibe "Romário atacou causando 20 de dano" |
-| `receberDano($valor)` | Subtrai `$valor` da vida |
-| `mostrarVida()` | Exibe a vida atual |
-| `estaVivo()` | Verifica se `vida > 0` e exise "O player está vivo!" ou "O player morreu!" |
+E os seguintes métodos:
 
-### Exemplo de saída
+1. **`atacar()`** — exibe uma mensagem informando que o jogador atacou causando X de dano.
+2. **`receberDano($valor)`** — reduz a vida do jogador com base no valor recebido.
+3. **`mostrarVida()`** — exibe a vida atual do jogador.
+4. **`estaVivo()`** — verifica se a vida é maior que zero. Se sim, exibe `"O player esta vivo!"`, caso contrário exibe `"O player morreu!"`.
 
+No programa principal:
+
+- Crie um objeto `Player`, defina nome, vida e dano, faça-o atacar, receber dano, exibir a vida restante e verificar se ainda está vivo.
+
+### Resolução
+
+Classe `Player` com atributos privados e métodos de acesso. Diferente do Exercício 1, aqui o método `estaVivo()` introduz uma **verificação de estado** que muda a saída conforme o valor da vida. O método `receberDano()` utiliza o operador `-=` para reduzir a vida de forma direta.
+
+```php
+$player = new Player();
+$player->setNome("Romário");
+$player->setVida(100);
+$player->setDano(20);
 ```
-Romário atacou causando 20 de dano
-A vida atual é: 70
-O player está vivo!
-```
-
-### O que ensina
-
-- Métodos que recebem parâmetros (`receberDano($valor)`)
-- Modificação de atributos internos do objeto
-- Condicionais (`if/else`) dentro de métodos
 
 ---
 
-## Exercício 3 — Combate entre Players
+## Exercício 3 — Sistema de Ataque entre Players
 
-**Arquivo:** `index_exercicio3.php`
+### Enunciado
 
-Dois objetos da mesma classe interagem entre si — um player ataca o outro.
+Crie uma classe `Player` que represente um personagem em um jogo de batalha.
 
-### Classe `Player`
+A classe deve conter os seguintes atributos:
 
-| Atributo | Descrição |
-|---|---|
-| `$nome` | Nome do jogador |
-| `$vida` | Pontos de vida |
-| `$dano` | Dano causado por ataque |
+- `$nome` — nome do jogador
+- `$vida` — pontos de vida
+- `$dano` — quantidade de dano que o jogador causa
 
-| Método | Descrição |
-|---|---|
-| `atacar($alvo)` | Exibe "X atacou Y causando Z de dano" e chama `$alvo->receberDano($this->dano)` |
-| `receberDano($valor)` | Subtrai `$valor` da vida |
-| `mostrarVida()` | Exibe a vida atual |
-| `estaVivo()` | Verifica se o player ainda está vivo |
+E os seguintes métodos:
 
-### Fluxo do ataque
+1. **`atacar($alvo)`** — exibe uma mensagem informando que o jogador atacou o alvo, causando X de dano. Em seguida, chama o método `receberDano()` do alvo, passando o valor do dano.
+2. **`receberDano($valor)`** — reduz a vida do jogador com base no valor recebido.
+3. **`mostrarVida()`** — exibe a vida atual do jogador.
+4. **`estaVivo()`** — verifica se a vida é maior que zero. Se sim, exibe `"Player está vivo"`, caso contrário exibe `"Player morreu"`.
 
+No programa principal:
+
+- Crie dois objetos `Player` com nomes, vida e dano diferentes.
+- Faça um dos jogadores atacar o outro.
+- Exiba a vida restante do jogador que foi atacado.
+- Verifique se ele ainda está vivo.
+
+### Resolução
+
+A grande novidade deste exercício é a **interação entre objetos**. O método `atacar()` recebe outro objeto `Player` como parâmetro (`$alvo`) e chama o método `receberDano()` desse alvo. Isso demonstra como objetos podem se comunicar entre si através de métodos.
+
+```php
+$player1->atacar($player2);
+$player2->mostrarVida();
+$player2->estaVivo();
 ```
-$player1->atacar($player2)
-         │
-         ├─ echo "Romario atacou Zana causando 20 de dano"
-         │
-         └─ $player2->receberDano(20)
-                        │
-                        └─ $player2->vida = 80 - 20 = 60
-```
-
-### Exemplo de saída
-
-```
-Romario atacou Zana causando 20 de dano
-Vida atual: 60
-Player está vivo
-```
-
-### O que ensina
-
-- **Interação entre objetos**: um objeto chama métodos de outro objeto
-- `$this` vs `$alvo`: dentro de `atacar($alvo)`, `$this` é quem ataca e `$alvo` é quem recebe
-- Encadeamento de métodos: `atacar()` chama `receberDano()` do alvo
-
----
-
-## Conceitos abordados
-
-| Conceito | Exercício |
-|---|---|
-| Classe e objeto (`new`) | 1, 2, 3, 4, 5 |
-| Atributos (`public`) | 1, 2, 3, 4, 5 |
-| Métodos (`function`) | 1, 2, 3, 4, 5 |
-| `$this` | 1, 2, 3, 4, 5 |
-| Parâmetros em métodos | 2, 3, 4, 5 |
-| Métodos com retorno (`return`) | 1 |
-| Interação entre objetos | 3, 4, 5 |
-| Condicionais em métodos | 1, 2, 3, 5 |
-| Gerenciamento de recursos (mana) | 5 |
-
----
 
 ---
 
 ## Exercício 4 — Sistema de Cura entre Players
 
-**Arquivo:** `index_exercicio4.php`
+### Enunciado
 
-Um player cura outro player, demonstrando interação entre objetos com efeito positivo (cura em vez de dano).
+Baseando-se no Exercício 3, crie uma classe `Player` com um sistema de **cura** em vez de ataque.
 
-### Classe `Player`
+A classe deve conter os seguintes atributos:
 
-| Atributo | Descrição |
-|---|---|
-| `$nome` | Nome do jogador |
-| `$vida` | Pontos de vida |
-| `$cura` | Quantidade de cura que o player pode aplicar |
+- `$nome` — nome do jogador
+- `$vida` — pontos de vida
+- `$cura` — quantidade de vida que o jogador recupera
 
-| Método | Descrição |
-|---|---|
-| `curar($alvo)` | Exibe "O Templar Curou o Marauder em 25 de vida" e chama `$alvo->receberCura($this->cura)` |
-| `receberCura($valor)` | Soma `$valor` à vida do alvo |
-| `mostrarVida()` | Exibe a vida atual |
-| `estaVivo()` | Verifica se o player ainda está vivo |
+E os seguintes métodos:
 
-### Fluxo da cura
+1. **`curar($alvo)`** — verifica se o alvo **está vivo**. Se estiver vivo, cura o alvo e exibe uma mensagem informando quanto de vida foi recuperado. Se o alvo estiver morto, exibe uma mensagem dizendo que não é possível curar um jogador morto.
+2. **`receberCura($valor)`** — aumenta a vida do jogador com base no valor recebido.
+3. **`mostrarVida()`** — exibe a vida atual do jogador.
+4. **`estaVivo()`** — verifica se a vida é maior que zero. Se sim, exive `"Esta vivo!"`, caso contrário exibe `"Morreu!"`.
 
+No programa principal:
+
+- Crie dois objetos `Player` com nomes, vida e cura diferentes.
+- Faça um dos jogadores **curar** o outro.
+- Exiba a vida restante do jogador que foi curado.
+- Verifique se ele ainda está vivo.
+
+### Resolução
+
+Este exercício introduz uma **validação importante**: o método `curar()` verifica se o alvo está vivo antes de aplicar a cura, usando `if ($alvo->getVida() > 0)`. Isso resolve um problema de lógica — não faz sentido curar um jogador morto. O operador `+=` é usado em `receberCura()` para incrementar a vida.
+
+```php
+$player1->curar($player2);
+$player2->mostrarVida();
 ```
-$player1->curar($player2)
-         │
-         ├─ echo "O Templar Curou o Marauder em 25 de vida"
-         │
-         └─ $player2->receberCura(25)
-                        │
-                        └─ $player2->vida = 40 + 25 = 65
-```
-
-### Exemplo de saída
-
-```
-O Templar Curou o Marauder em 25 de vida
-Vida atual: 65
-Esta vivo!
-```
-
-### O que ensina
-
-- **Interação com efeito positivo**: em vez de causar dano, um objeto aumenta atributos de outro
-- **Reutilização de métodos**: `receberCura()` é chamado internamente por `curar()`, similar ao `receberDano()` do exercício 3
-- **Assimetria de responsabilidade**: quem cura (`$this`) tem o atributo `$cura`; quem recebe (`$alvo`) não precisa ter
 
 ---
 
-## Exercício 5 — Skill com Custo de Mana
+## Exercício 5 — Sistema de Habilidade com Mana
 
-**Arquivo:** `index_exercicio5.php`
+### Enunciado
 
-Um player usa uma skill que consome mana. O ataque só acontece se houver mana suficiente.
+Baseando-se nos exercícios anteriores, crie uma classe `Player` com um sistema de **habilidade especial** que consome mana.
 
-### Classe `Player`
+A classe deve conter os seguintes atributos:
 
-| Atributo | Descrição |
-|---|---|
-| `$nome` | Nome do jogador |
-| `$vida` | Pontos de vida |
-| `$mana_pull` | Quantidade atual de mana |
-| `$custo_mana` | Mana necessária para usar a skill |
-| `$dano` | Dano causado pela skill |
+- `$nome` — nome do jogador
+- `$vida` — pontos de vida
+- `$mana_pull` — quantidade total de mana disponível
+- `$custo_mana` — custo de mana para usar a habilidade
+- `$dano` — dano causado pela habilidade
 
-| Método | Descrição |
-|---|---|
-| `usarSkill($alvo)` | Verifica se há mana suficiente. Se sim, causa dano, subtrai o custo de mana e exibe a mensagem. Se não, exibe "não teve mana o suficiente" |
-| `receberDano($valor)` | Subtrai `$valor` da vida |
-| `mostrarStatus()` | Exibe a vida e a mana atuais |
+E os seguintes métodos:
 
-### Fluxo da skill
+1. **`usarSkill($alvo)`** — verifica se o jogador tem mana suficiente (`mana_pull >= custo_mana`). Se tiver, causa dano no alvo e reduz a mana. Caso contrário, exibe uma mensagem informando que não há mana suficiente.
+2. **`receberDano($valor)`** — reduz a vida do jogador com base no valor recebido.
+3. **`mostrarStatus()`** — exibe a vida e a mana atual do jogador.
 
+No programa principal:
+
+- Crie dois objetos `Player` com atributos diferentes.
+- Faça um dos jogadores usar a habilidade contra o outro.
+- Exiba o status (vida e mana) de ambos os jogadores após a ação.
+
+### Resolução
+
+Este exercício gerencia **dois recursos simultaneamente**: vida e mana. O método `usarSkill()` verifica se há mana suficiente, aplica dano ao alvo e **deduz o custo de mana** do próprio jogador. Caso a mana seja insuficiente, o jogo é encerrado com `die()`. O método `mostrarStatus()` combina a exibição de vida e mana em um só lugar, simplificando o código principal.
+
+```php
+$player1->usarSkill($player2);
+$player1->mostrarStatus();
+$player2->mostrarStatus();
 ```
-$player1->usarSkill($player2)
-         │
-         ├─ mana (100) >= custo (30)? SIM
-         │
-         ├─ $player2->receberDano(40)
-         │
-         ├─ $player1->mana = 100 - 30 = 70
-         │
-         └─ echo "O Witch Atacou o kitavas e causou 40 de dano"
-```
-
-### Exemplo de saída
-
-```
-O Witch Atacou o kitavas e causou 40 de dano
-Vida: 100
-Mana: 70
-Vida: 40
-Mana: 0
-```
-
-### O que ensina
-
-- **Condição para execução**: o método `usarSkill()` só executa o ataque se `mana_pull >= custo_mana`
-- **Gerenciamento de recurso**: a mana é consumida ao usar a skill (`$this->mana_pull -= $this->custo_mana`)
-- **Duas responsabilidades no mesmo método**: verificar condição **e** executar ação
-- **Player sem mana**: `$player2` não tem mana (`mana_pull = 0`) e não possui `custo_mana`, ilustrando que cada objeto pode ter configurações diferentes
 
 ---
 
-## Como executar
+## Conceitos Abordados
 
-1. Coloque a pasta no `htdocs` do XAMPP
-2. Inicie o Apache
-3. Acesse no navegador:
-   - `http://localhost/intrucao_poo/index_exercicio1.php`
-   - `http://localhost/intrucao_poo/index_exercicio2.php`
-   - `http://localhost/intrucao_poo/index_exercicio3.php`
-   - `http://localhost/intrucao_poo/index_exercicio4.php`
-   - `http://localhost/intrucao_poo/index_exercicio5.php`
+- **Classes e objetos** — criação de instâncias a partir de uma classe
+- **Atributos e métodos** — definição de propriedades e comportamentos
+- **Encapsulamento** — atributos privados com getters e setters
+- **Interação entre objetos** — métodos que recebem outros objetos como parâmetro
+- **Estruturas condicionais** — validação de estado antes de executar ações
+- **Operadores aritméticos** — `+=` e `-=` para gerenciar recursos (vida, mana)
+- **Múltiplos atributos** — gerenciamento de mais de um recurso por objeto
